@@ -3,6 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --bg-primary: #5942b6;
+
+  --bg-success: #3b6d4f;
+  --bg-fail: #8a3e40;
+  --bg-active: #3270a6;
+  --bg-delay: #775bae;
+  --bg-waiting: #e79830;
 }
 
 @theme inline {
