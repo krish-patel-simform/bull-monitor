@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import SidebarLayout from "@/component/layouts/Sidebar";
+import Header from "@/component/layouts/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,9 +31,12 @@ export default function RootLayout({
     >
       <body className="h-full flex bg-[#1e1e24] text-white overflow-hidden font-sans">
         <SidebarLayout />
-        <main className="flex-1 h-full overflow-y-auto p-8 bg-[#1e1e24]">
-          {children}
-        </main>
+        <div className="flex-1 flex flex-col h-full overflow-hidden">
+          <Header />
+          <main className="flex-1 overflow-y-auto p-8 bg-[#1e1e24]">
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );
