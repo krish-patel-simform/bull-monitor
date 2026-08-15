@@ -46,7 +46,7 @@ const NAVLINKS: NavLink[] = [
   },
 ];
 
-export default function NavLinks() {
+export default function NavLinks({ isCollapsed }: { isCollapsed?: boolean }) {
   const pathname = usePathname();
 
   return (
@@ -60,15 +60,19 @@ export default function NavLinks() {
           <Link
             key={link.href}
             href={link.href}
+            title={isCollapsed ? link.label : undefined}
             className={cn(
-              "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 text-[14px] font-medium tracking-wide",
+              "flex items-center rounded-xl transition-all duration-200 text-[14px] font-medium tracking-wide",
+              isCollapsed ? "justify-center p-3" : "gap-3 px-4 py-3",
               isActive
                 ? "bg-(--bg-primary) text-white shadow-md shadow-indigo-500/20"
                 : "text-gray-400 hover:text-white hover:bg-white/5",
             )}
           >
-            {link.icon}
-            {link.label}
+            <div className="shrink-0">{link.icon}</div>
+            {!isCollapsed && (
+              <span className="whitespace-nowrap">{link.label}</span>
+            )}
           </Link>
         );
       })}

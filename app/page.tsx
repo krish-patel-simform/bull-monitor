@@ -1,9 +1,58 @@
 import StatusCard from "@/component/ui/StatusCard";
+import RecentJobsTable from "@/component/ui/RecentJobsTable";
 
 export default function HomePage() {
   return (
-    <div>
-      <StatusCard icon={null} bgColor="red" title="Failed" value={20} />
+    <div className="flex flex-col gap-6">
+      {/* Top Status Cards Grid */}
+      <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <StatusCard title="Total Jobs" value={128} />
+        <StatusCard title="Waiting" value={12} />
+        <StatusCard title="Active" value={3} />
+        <StatusCard title="Completed" value={98} />
+        <StatusCard title="Failed" value={15} />
+        <StatusCard title="Delayed" value={8} />
+      </section>
+
+      {/* Placeholders for the rest of the dashboard matching the image */}
+      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-2">
+        {/* Recent Jobs Table Area */}
+        <div className="lg:col-span-2 bg-[#16171b] border border-white/5 rounded-xl shadow-sm min-h-100 p-6 flex flex-col">
+          <div className="flex justify-between items-center mb-6">
+            <h2 className="text-lg font-semibold tracking-tight text-white/95">
+              Recent Jobs
+            </h2>
+            <button className="text-xs font-medium text-white/50 hover:text-white/90 bg-white/5 px-3 py-1.5 rounded-md transition-colors">
+              View All
+            </button>
+          </div>
+
+          <div className="flex-1 rounded-lg overflow-hidden border border-white/5">
+            <RecentJobsTable />
+          </div>
+        </div>
+
+        {/* Right Column (Charts & Info) Area */}
+        <div className="flex flex-col gap-6">
+          <div className="bg-[#16171b] border border-white/5 rounded-xl shadow-sm p-6 min-h-62.5 flex flex-col">
+            <h2 className="text-lg font-semibold tracking-tight text-white/95 mb-4">
+              Job State Distribution
+            </h2>
+            <div className="flex-1 border-2 border-dashed border-white/10 rounded-lg flex items-center justify-center text-white/30 text-sm">
+              Pie Chart Placeholder
+            </div>
+          </div>
+
+          <div className="bg-[#16171b] border border-white/5 rounded-xl shadow-sm p-6 flex-1 flex flex-col">
+            <h2 className="text-lg font-semibold tracking-tight text-white/95 mb-4">
+              Queue Info
+            </h2>
+            <div className="flex-1 border-2 border-dashed border-white/10 rounded-lg flex items-center justify-center text-white/30 text-sm">
+              Queue Details Placeholder
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
