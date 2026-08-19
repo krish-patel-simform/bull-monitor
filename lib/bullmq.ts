@@ -10,7 +10,6 @@ const redisInstance = new Redis({
 });
 
 //create an Queue with given name
-
 export const queue = new Queue("test-queue", {
   connection: redisInstance,
 });

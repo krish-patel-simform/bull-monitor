@@ -32,7 +32,9 @@ export async function getJobDetails(jobId: string): Promise<JobDetail | null> {
     state: formattedState,
     attempts: job.attemptsMade,
     createdAt: new Date(job.timestamp).toLocaleString(),
-    finishedAt: job.finishedOn ? new Date(job.finishedOn).toLocaleString() : "-",
+    finishedAt: job.finishedOn
+      ? new Date(job.finishedOn).toLocaleString()
+      : "-",
   };
 }
 
@@ -41,7 +43,7 @@ export async function getRecentJobs(): Promise<JobDetail[]> {
     ["active", "waiting", "completed", "failed", "delayed"],
     0,
     10,
-    true
+    true,
   );
 
   const formattedJobs = await Promise.all(
@@ -52,13 +54,16 @@ export async function getRecentJobs(): Promise<JobDetail[]> {
       return {
         id: job.id!,
         name: job.name,
-        data: typeof job.data === "string" ? job.data : JSON.stringify(job.data),
+        data:
+          typeof job.data === "string" ? job.data : JSON.stringify(job.data),
         state: formattedState,
         attempts: job.attemptsMade,
         createdAt: new Date(job.timestamp).toLocaleString(),
-        finishedAt: job.finishedOn ? new Date(job.finishedOn).toLocaleString() : "-",
+        finishedAt: job.finishedOn
+          ? new Date(job.finishedOn).toLocaleString()
+          : "-",
       };
-    })
+    }),
   );
 
   return formattedJobs;
